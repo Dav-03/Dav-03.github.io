@@ -127,6 +127,10 @@ a:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
 
 /* ---------- footer ---------- */
 .site-footer { margin-top: 4rem; padding: 24px 0 40px; border-top: 2px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+.site-footer .container { text-align: center; }
+.site-footer .social { display: flex; justify-content: center; gap: 16px; margin-bottom: 0.6rem; }
+.site-footer .social a { display: inline-block; text-decoration: none; }
+.site-footer .social img { display: block; width: 32px; height: 32px; object-fit: contain; }
 
 /* ---------- small screens ---------- */
 @media (max-width: 800px) {

@@ -91,16 +91,22 @@ a:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
 .highlight h3 { font-size: 1.4rem; }
 
 /* ---------- project cards ---------- */
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
 .project {
-  display: flex; flex-direction: column;
-  border: 1px solid var(--line); border-radius: 4px; padding: 14px; background: var(--bg);
+  display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px;
+  grid-template-rows: 1fr auto auto auto auto 1fr;
+  grid-template-areas: "img ." "img title" "img tags" "img desc" "img links" "img .";
+  border: 1px solid var(--line); border-radius: 10px; padding: 20px; background: var(--bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 .project:hover, .project:focus-within { border-color: var(--green); }
-.project img { display: block; width: 100%; aspect-ratio: 5 / 3; object-fit: cover; border: 1px solid var(--line); }
-.project h3 { font-size: 1.05rem; margin: 0.8rem 0 0.3rem; }
-.project p { font-size: 0.9rem; margin: 0 0 0.6rem; line-height: 1.35; }
-.project .spacer { flex: 1; }
+.project img { grid-area: img; align-self: center; display: block; width: 100%; aspect-ratio: 5 / 3; object-fit: cover; border: 1px solid var(--line); border-radius: 6px; }
+.project h3 { grid-area: title; font-size: 1.25rem; margin: 0 0 0.5rem; }
+.project p { grid-area: desc; font-size: 0.95rem; margin: 0 0 0.6rem; line-height: 1.5; }
+.project .tags { grid-area: tags; }
+.project .tags li { color: #ffffff; background: var(--green); border-radius: 4px; padding: 2px 8px; }
+.project .links { grid-area: links; }
+.project .spacer { display: none; }
 
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 0.7rem; padding: 0; list-style: none; }
 .tags li { font-size: 0.75rem; font-weight: 600; color: var(--green); border: 1px solid var(--green); border-radius: 999px; padding: 1px 8px; background: var(--bg); }
@@ -135,12 +141,13 @@ a:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
 
 /* ---------- small screens ---------- */
 @media (max-width: 800px) {
-  .grid { grid-template-columns: repeat(2, 1fr); }
   .highlight { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   h1 { font-size: 1.9rem; }
   .grid, .skills { grid-template-columns: 1fr; }
+  .project { grid-template-columns: 1fr; grid-template-rows: auto; grid-template-areas: "img" "title" "tags" "desc" "links"; }
+  .project img { margin-bottom: 0.8rem; }
   .intro { grid-template-columns: 1fr; }
   .intro img { width: 120px; height: 120px; }
   .entry { grid-template-columns: 1fr; gap: 2px; }

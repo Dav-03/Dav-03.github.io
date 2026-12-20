@@ -79,16 +79,19 @@ a:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
 
 /* ---------- highlight project ---------- */
 .highlight {
-  display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px;
-  border: 2px solid var(--green); border-radius: 6px; padding: 20px; margin: 1.2rem 0 2rem;
-  background: var(--bg);
+  display: grid; grid-template-columns: 1.4fr 1fr; gap: 0;
+  border: 1px solid var(--line); border-radius: 10px; padding: 0; margin: 1.2rem 0 2rem;
+  background: var(--bg); overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
-.highlight img { width: 100%; display: block; border: 1px solid var(--line); }
+.highlight img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: left top; border-right: 1px solid var(--line); }
+.highlight > div { padding: 24px 28px; }
 .highlight .label {
-  display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-  color: #ffffff; background: var(--green); padding: 2px 8px; border-radius: 3px; margin-bottom: 0.5rem;
+  display: block; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 0.3rem;
 }
-.highlight h3 { font-size: 1.4rem; }
+.highlight h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+.highlight .tags li { color: #ffffff; background: var(--green); border-radius: 4px; padding: 2px 8px; }
 
 /* ---------- project cards ---------- */
 .grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
@@ -142,6 +145,7 @@ a:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
 /* ---------- small screens ---------- */
 @media (max-width: 800px) {
   .highlight { grid-template-columns: 1fr; }
+  .highlight img { height: auto; border-right: none; border-bottom: 1px solid var(--line); }
 }
 @media (max-width: 560px) {
   h1 { font-size: 1.9rem; }

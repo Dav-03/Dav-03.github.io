@@ -126,9 +126,8 @@ a:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
 .links a { font-weight: 600; white-space: nowrap; }
 
 /* ---------- experience ---------- */
-.entry { display: grid; grid-template-columns: 170px 1fr; gap: 16px; margin-bottom: 1.6rem; }
+.entry { margin-bottom: 1.2rem; }
 .entry .when { color: var(--muted); font-weight: 600; font-size: 0.95rem; }
-.entry .logo { justify-self: center; width: 100%; max-width: 120px; height: auto; object-fit: contain; }
 .entry h3 { margin-bottom: 0.1rem; }
 .entry .where { color: var(--muted); margin-bottom: 0.4rem; }
 .entry ul { margin: 0.3rem 0 0 1.1rem; padding: 0; }
@@ -162,8 +161,6 @@ a:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
   .project img { margin-bottom: 0.8rem; }
   .intro { grid-template-columns: 1fr; }
   .intro img { width: 120px; height: 120px; }
-  .entry { grid-template-columns: 1fr; gap: 2px; }
-  .entry .logo { justify-self: start; max-width: 80px; margin-bottom: 0.4rem; }
 }
 
 /* ---------- print ---------- */
